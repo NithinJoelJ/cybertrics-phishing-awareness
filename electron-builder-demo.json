@@ -1,0 +1,35 @@
+{
+  "appId": "com.cybersecurity.phishing-awareness-demo",
+  "productName": "Phishing Awareness Demo",
+  "directories": {
+    "buildResources": "build"
+  },
+  "files": [
+    "electron-main.js",
+    "preload.js",
+    "public/**/*",
+    "node_modules/**/*"
+  ],
+  "mac": {
+    "category": "public.app-category.education",
+    "target": [
+      "dmg"
+    ],
+    "icon": "build/icon.icns"
+  },
+  "dmg": {
+    "sign": false,
+    "contents": [
+      {
+        "x": 130,
+        "y": 220
+      },
+      {
+        "x": 410,
+        "y": 220,
+        "type": "link",
+        "path": "/Applications"
+      }
+    ]
+  }
+}

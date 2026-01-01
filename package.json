@@ -1,0 +1,43 @@
+{
+  "name": "phishing-awareness-demo",
+  "version": "1.0.0",
+  "description": "Consent-Based Phishing Awareness & Social Engineering Demonstration Tool for cybersecurity training",
+  "main": "electron-main.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "electron .",
+    "start:admin": "electron admin-main.js",
+    "dev": "electron . --dev",
+    "dev:admin": "electron admin-main.js --dev",
+    "build": "npm run build:demo && npm run build:admin",
+    "build:demo": "electron-builder --config electron-builder-demo.json",
+    "build:admin": "electron-builder --config electron-builder-admin.json",
+    "build:mac": "npm run build",
+    "build:win": "electron-builder --win nsis",
+    "build:linux": "electron-builder --linux AppImage"
+  },
+  "keywords": [
+    "cybersecurity",
+    "phishing",
+    "awareness",
+    "training",
+    "social-engineering",
+    "education"
+  ],
+  "author": "Cybersecurity Training Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}

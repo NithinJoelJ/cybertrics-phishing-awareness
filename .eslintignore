@@ -1,0 +1,29 @@
+# Build directories
+dist/
+build/
+node_modules/
+
+# Generated files
+*.dmg
+*.exe
+*.AppImage
+*.deb
+*.rpm
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Cache
+.cache
+.npm

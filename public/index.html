@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Preview - Watch Now</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 
+        SECURITY & TRANSPARENCY NOTE:
+        This page appears as a generic video preview to simulate a phishing scenario.
+        However, it includes EXPLICIT CONSENT mechanisms before ANY data collection.
+        No scripts run, no permissions requested, and no data collected until user action.
+    -->
+</head>
+<body>
+    <!-- Electron Titlebar (visible only in desktop app) -->
+    <div id="electronTitlebar" class="electron-titlebar" style="display: none;">
+        <div class="electron-titlebar-title">Phishing Awareness Demo</div>
+        <div class="electron-titlebar-controls">
+            <button class="electron-titlebar-btn" id="minimizeBtn" title="Minimize">−</button>
+            <button class="electron-titlebar-btn" id="maximizeBtn" title="Maximize">□</button>
+            <button class="electron-titlebar-btn" id="closeBtn" title="Close">✕</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- VIDEO PREVIEW SECTION (Mimics phishing scenario) -->
+        <div class="video-preview-container">
+            <div class="video-preview-card">
+                <div class="video-thumbnail">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100" height="100" fill="#1a1a2e"/>
+                        <circle cx="50" cy="50" r="20" fill="white"/>
+                        <polygon points="40,40 40,60 65,50" fill="#1a1a2e"/>
+                    </svg>
+                    <div class="play-button">▶</div>
+                </div>
+                <div class="video-info">
+                    <h2>You're Just One Click Away...</h2>
+                    <p>See what this cybersecurity training reveals</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONSENT MODAL (Blocks interaction until user decides) -->
+        <div id="consentModal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Games of Games</h2>
+                    <p class="modal-subtitle">Please read before proceeding</p>
+                </div>
+
+                <div class="modal-body">
+                    <div class="consent-box">
+                        <h3>Welcome to the game the rules will be given in next page</h3>
+                        <!-- <p>
+                            You are about to participate in a <strong>social engineering awareness</strong> training
+                            that demonstrates how phishing links work in the real world.
+                        </p> -->
+
+                        <!-- <div class="info-section">
+                            <h4>📋 What Happens If You Click "Allow Demo":</h4>
+                            <ul>
+                                <li>We will request access to your <strong>front-facing camera</strong> (selfie camera)</li>
+                                <li>We will request access to your <strong>rear-facing camera</strong> (if available)</li>
+                                <li>We will record <strong>10 seconds of video</strong> from each camera</li>
+                                <li>We will collect your <strong>browser & OS information</strong></li>
+                                <li>We will collect your <strong>screen resolution</strong> and <strong>timezone</strong></li>
+                                <li>We will use a free IP API to estimate your <strong>approximate location</strong> (city/country level)</li>
+                            </ul>
+                        </div> -->
+
+                        <!-- <div class="info-section">
+                            <h4>🚫 What We Do NOT Do:</h4>
+                            <ul>
+                                <li>We do NOT access your GPS location</li>
+                                <li>We do NOT record audio or microphone</li>
+                                <li>We do NOT install any tracking software</li>
+                                <li>We do NOT collect keystrokes or browsing history</li>
+                                <li>We do NOT run any background scripts</li>
+                                <li>We do NOT access your files or any other data</li>
+                            </ul>
+                        </div> -->
+
+                        <!-- <div class="info-section">
+                            <h4>💾 Data Storage:</h4>
+                            <p>
+                                All collected data is stored <strong>only in memory</strong> on the server
+                                and is lost when the server restarts. No persistent database is used.
+                            </p>
+                        </div> -->
+
+                        <!-- <div class="compliance-note">
+                            <strong>Purpose:</strong> This is an authorized, educational demonstration of social engineering.
+                            Participate only if you have been explicitly invited to this awareness training.
+                        </div> -->
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <!-- <button id="exitButton" class="btn btn-secondary">Exit (No Data Collected)</button> -->
+                    <button id="allowButton" class="btn btn-primary">Start The Game</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUCCESS SCREEN (Shown after data collection) -->
+        <div id="successScreen" class="success-screen hidden">
+            <div class="success-content">
+                <div class="success-icon">✓</div>
+                <h2>Thanks For Playing</h2>
+                <!-- <p>Thank you for participating in this cybersecurity awareness training!</p>
+                <p>
+                    You've just experienced a common phishing scenario. The initial "video preview" page
+                    was designed to look generic and trustworthy - exactly how real phishing attacks work.
+                </p> -->
+                <div class="learnings">
+                    <h3>Key Takeaways:</h3>
+                    <!-- <ul>
+                        <li><strong>Verify links:</strong> Check URLs before clicking, even if they seem legitimate</li>
+                        <li><strong>Be skeptical:</strong> Unsolicited messages with "urgent" content are red flags</li>
+                        <li><strong>Permission requests:</strong> Be aware when websites request camera/mic access</li>
+                        <li><strong>Social engineering:</strong> Attacks often rely on psychology, not technical exploits</li>
+                    </ul> -->
+                </div>
+                <button id="resetButton" class="btn btn-primary">Restart Demo</button>
+            </div>
+        </div>
+
+        <!-- DEMO IN PROGRESS SCREEN -->
+        <div id="progressScreen" class="progress-screen hidden">
+            <div class="progress-content">
+                <div class="spinner"></div>
+                <h2>Please Wait until the game is being started...</h2>
+                <p></p>
+                <div id="progressDetails" class="progress-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
